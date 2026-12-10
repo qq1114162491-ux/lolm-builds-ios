@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+server/.cache/
+*.tsbuildinfo
+.DS_Store
+ios/App/Pods/
+ios/App/build/
+ios/App/Payload/
+*.ipa

@@ -1,0 +1,64 @@
+name: Build iOS IPA (LOLM 峡谷出装圣典)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build-ios-ipa:
+    runs-on: macos-15
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies & build web assets
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+
+      - name: Sync Capacitor native iOS project (SPM)
+        run: |
+          if [ ! -d "ios/App" ]; then
+            npx cap add ios
+          fi
+          npx cap sync ios
+
+      - name: Resolve Swift Packages & Build Release App (Unsigned)
+        run: |
+          cd ios/App
+          xcodebuild \
+            -project App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            build
+
+      - name: Package .ipa bundle
+        run: |
+          cd ios/App
+          rm -rf Payload ../../LOLM-峡谷出装圣典-iOS-unsigned.ipa
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qry ../../LOLM-峡谷出装圣典-iOS-unsigned.ipa Payload
+          ls -lh ../../LOLM-峡谷出装圣典-iOS-unsigned.ipa
+
+      - name: Upload iOS .ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LOLM-iOS-IPA
+          path: LOLM-峡谷出装圣典-iOS-unsigned.ipa
+          retention-days: 30

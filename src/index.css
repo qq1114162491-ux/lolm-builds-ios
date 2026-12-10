@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --hex-bg: #070b12;
+    --hex-surface: #0e1624;
+    --hex-surface-2: #132033;
+    --hex-gold: #c89b3c;
+    --hex-gold-light: #f0e6d2;
+    --hex-cyan: #0ac8b9;
+    --hex-border: rgba(200, 155, 60, 0.22);
+  }
+
+  html {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Microsoft YaHei', sans-serif;
+    background-color: var(--hex-bg);
+    color: var(--hex-gold-light);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    -webkit-tap-highlight-color: transparent;
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(10, 200, 185, 0.12), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 10%, rgba(200, 155, 60, 0.1), transparent 55%),
+      linear-gradient(180deg, #070b12 0%, #09101b 55%, #070b12 100%);
+    background-attachment: fixed;
+  }
+
+  .pb-safe {
+    padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+  }
+}
+
+.font-display {
+  font-family: 'Cinzel', 'Noto Sans SC', serif;
+}
+
+.font-num {
+  font-family: 'Rajdhani', 'Noto Sans SC', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.hex-card {
+  background: linear-gradient(160deg, rgba(18, 29, 46, 0.88) 0%, rgba(10, 16, 28, 0.94) 100%);
+  border: 1px solid rgba(200, 155, 60, 0.18);
+  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.75);
+}
+
+.hex-card-hover {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hex-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(200, 155, 60, 0.55);
+  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.85), 0 0 22px -8px rgba(200, 155, 60, 0.32);
+}
+
+.hex-gold-line {
+  background: linear-gradient(90deg, transparent, rgba(200, 155, 60, 0.6), rgba(10, 200, 185, 0.45), transparent);
+}
+
+/* Rune ARAM Augment Tiers */
+.aug-prismatic {
+  background: linear-gradient(155deg, rgba(168, 85, 247, 0.22) 0%, rgba(14, 24, 42, 0.94) 48%, rgba(10, 200, 185, 0.18) 100%);
+  border: 1px solid rgba(192, 132, 252, 0.55);
+  box-shadow: 0 0 24px -10px rgba(192, 132, 252, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.aug-gold {
+  background: linear-gradient(155deg, rgba(245, 199, 107, 0.18) 0%, rgba(14, 22, 36, 0.95) 55%, rgba(200, 155, 60, 0.12) 100%);
+  border: 1px solid rgba(245, 199, 107, 0.48);
+  box-shadow: 0 0 20px -10px rgba(245, 199, 107, 0.45);
+}
+
+.aug-silver {
+  background: linear-gradient(155deg, rgba(148, 163, 184, 0.16) 0%, rgba(12, 20, 34, 0.95) 55%, rgba(56, 189, 248, 0.1) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.38);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070b12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 155, 60, 0.3);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 155, 60, 0.55);
+}

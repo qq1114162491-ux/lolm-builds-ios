@@ -1,0 +1,25 @@
+{
+  "name": "峡谷出装圣典 · LOLM 出装与符文大乱斗",
+  "short_name": "峡谷出装",
+  "description": "英雄联盟手游（LOLM）Patch 7.3 最新出装、国服实时梯度、手游符文大乱斗与局内伴侣",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070B12",
+  "theme_color": "#070B12",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
